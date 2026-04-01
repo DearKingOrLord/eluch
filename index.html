@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-технологии: Полный академический курс</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --text: #2c3e50;
+            --light-bg: #f9f9f9;
+            --border: #dcdde1;
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; display: flex; height: 100vh; color: var(--text); background: var(--light-bg); }
+
+        /* Навигация */
+        nav { width: 350px; background: var(--primary); color: white; display: flex; flex-direction: column; flex-shrink: 0; box-shadow: 4px 0 15px rgba(0,0,0,0.2); z-index: 10; }
+        .nav-header { padding: 30px 20px; background: #1a252f; border-bottom: 2px solid var(--secondary); }
+        .nav-header h1 { font-size: 1.2rem; margin: 0; color: var(--secondary); text-transform: uppercase; }
+        
+        .menu { overflow-y: auto; flex-grow: 1; padding-bottom: 30px; }
+        .menu-cat { padding: 20px 25px 5px; font-size: 0.7rem; color: #95a5a6; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
+        .menu-item { padding: 12px 25px; cursor: pointer; transition: 0.3s; border-left: 5px solid transparent; font-size: 0.95rem; color: #bdc3c7; }
+        .menu-item:hover { background: #34495e; color: white; }
+        .menu-item.active { background: #3e5871; border-left-color: var(--secondary); color: white; font-weight: bold; }
+
+        /* Контент */
+        main { flex-grow: 1; overflow-y: auto; scroll-behavior: smooth; background: white; }
+        .page-content { max-width: 900px; margin: 0 auto; padding: 60px 50px; line-height: 1.8; }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: slideIn 0.4s ease-out; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Типографика */
+        h1 { font-size: 3rem; margin-bottom: 10px; color: var(--primary); }
+        h2 { font-size: 1.8rem; margin-top: 50px; color: var(--secondary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h3 { font-size: 1.4rem; margin-top: 30px; color: #34495e; }
+        p { margin-bottom: 20px; text-align: justify; }
+        
+        /* Элементы оформления */
+        .theory-block { background: #f1f9ff; border-left: 8px solid var(--secondary); padding: 25px; margin: 30px 0; border-radius: 4px; }
+        .warning-block { background: #fff5f5; border-left: 8px solid var(--accent); padding: 25px; margin: 30px 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 30px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        th, td { padding: 15px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f8f9fa; font-weight: bold; }
+
+        pre { background: #282c34; color: #abb2bf; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.9rem; margin: 25px 0; }
+        code { background: #eee; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #c7254e; }
+
+        .definition { font-weight: bold; color: var(--secondary); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-header">
+            <h1>Web-Разработка 2026</h1>
+        </div>
+        <div class="menu">
+            <div class="menu-cat">Раздел 1: Теория</div>
+            <div class="menu-item active" onclick="loadPage('p1', this)">1.1 Понятие Web-технологий</div>
+            <div class="menu-item" onclick="loadPage('p2', this)">1.2 Классификация сайтов</div>
+            <div class="menu-item" onclick="loadPage('p3', this)">1.3 Анализ требований (ТЗ)</div>
+
+            <div class="menu-cat">Раздел 2: Основы разметки</div>
+            <div class="menu-item" onclick="loadPage('p4', this)">2.1 Глубокое погружение в HTML5</div>
+            <div class="menu-item" onclick="loadPage('p5', this)">2.2 Текстовая семантика</div>
+            <div class="menu-item" onclick="loadPage('p6', this)">2.3 Работа с медиа-контентом</div>
+
+            <div class="menu-cat">Раздел 3: Структуры данных</div>
+            <div class="menu-item" onclick="loadPage('p7', this)">3.1 Табличные модели</div>
+            <div class="menu-item" onclick="loadPage('p8', this)">3.2 Формы и интерактив</div>
+            
+            <div class="menu-cat">Раздел 4: Дизайн</div>
+            <div class="menu-item" onclick="loadPage('p9', this)">4.1 Основы CSS и Box Model</div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-content">
+            
+            <div id="p1" class="page active">
+                <h1>1.1 Понятие Web-технологий</h1>
+                <p><span class="definition">Web-технологии</span> — это совокупность методов, инструментов и программных средств, предназначенных для создания, хранения и отображения информации в глобальной сети Интернет.</p>
+                
+                <h3>Архитектура клиент-сервер</h3>
+                <p>В основе лежит взаимодействие двух сторон: <strong>Клиента</strong> (браузер пользователя) и <strong>Сервера</strong> (компьютер, где хранятся файлы сайта). Когда вы вводите адрес в строку браузера, происходит HTTP-запрос. Сервер обрабатывает его и возвращает HTTP-ответ, содержащий HTML-код.</p>
+
+                <div class="theory-block">
+                    <strong>Протоколы передачи данных:</strong><br>
+                    - <b>HTTP:</b> основной протокол передачи гипертекста.<br>
+                    - <b>HTTPS:</b> расширение протокола с поддержкой шифрования (SSL/TLS). Сегодня наличие HTTPS является обязательным стандартом безопасности.
+                </div>
+
+                <h3>Три кита фронтенда:</h3>
+                <ul>
+                    <li><strong>HTML:</strong> Структура контента (заголовки, абзацы).</li>
+                    <li><strong>CSS:</strong> Внешний вид (цвета, шрифты, сетка).</li>
+                    <li><strong>JavaScript:</strong> Поведение и динамика (кнопки, анимации, запросы).</li>
+                </ul>
+            </div>
+
+            <div id="p2" class="page">
+                <h1>1.2 Классификация и виды сайтов</h1>
+                <p>Современный интернет классифицируется по функциональному назначению и технической реализации.</p>
+                
+                <h2>По техническому исполнению:</h2>
+                <h3>1. Статические сайты</h3>
+                <p>Состоят из готовых HTML-файлов. Содержимое меняется только путем ручного редактирования кода. Преимущества: высокая скорость, низкие требования к хостингу.</p>
+                
+                <h3>2. Динамические сайты</h3>
+                <p>Страницы формируются «на лету» с помощью серверных языков (PHP, Python) и баз данных (MySQL). Это позволяет создавать личные кабинеты, корзины покупок и системы поиска.</p>
+
+                <h2>По функциональному назначению:</h2>
+                <table>
+                    <thead>
+                        <tr><th>Тип ресурса</th><th>Описание и назначение</th><th>Ключевые особенности</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Корпоративный сайт</td><td>Официальное представительство компании.</td><td>История бренда, каталог услуг, контакты.</td></tr>
+                        <tr><td>Интернет-магазин</td><td>Платформа для электронной коммерции.</td><td>Корзина, фильтры, онлайн-оплата.</td></tr>
+                        <tr><td>Landing Page</td><td>Целевая страница для конверсии.</td><td>Один призыв к действию (CTA), минимум навигации.</td></tr>
+                        <tr><td>Информационный портал</td><td>Сборник новостей или статей.</td><td>Высокая частота обновлений, сложная структура.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="p3" class="page">
+                <h1>1.3 Анализ требований и постановка задачи</h1>
+                <p>Создание сайта начинается с этапа планирования. Ошибка на этом этапе может привести к провалу всего проекта.</p>
+                
+                <h2>Техническое задание (ТЗ)</h2>
+                <p>Это документ, который описывает функциональные и нефункциональные требования к будущему сайту. Он служит защитой как для заказчика, так и для разработчика.</p>
+
+                <div class="warning-block">
+                    <h3>Что должно содержать ТЗ:</h3>
+                    <ol>
+                        <li><strong>Цель проекта:</strong> зачем создается сайт?</li>
+                        <li><strong>Целевая аудитория:</strong> кто будет им пользоваться (пол, возраст, интересы).</li>
+                        <li><strong>Структура сайта:</strong> иерархия страниц и разделов.</li>
+                        <li><strong>Технические требования:</strong> поддержка браузеров, адаптивность, скорость загрузки.</li>
+                        <li><strong>Дизайн:</strong> предпочтения по цветам, логотипы, шрифты.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="p4" class="page">
+                <h1>2.1 Глубокое погружение в HTML5</h1>
+                <p>HTML5 — это пятая и самая современная версия языка гипертекстовой разметки. Она принесла семантические теги, которые позволяют браузерам «понимать» смысл каждой части страницы.</p>
+                
+                <h3>Скелет документа</h3>
+                
+                <pre>
+&lt;!DOCTYPE html&gt; &lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Заголовок страницы&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Здесь основной контент --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+                <h2>Семантические элементы HTML5:</h2>
+                <ul>
+                    <li><code>&lt;header&gt;</code> — шапка сайта (логотип, навигация).</li>
+                    <li><code>&lt;nav&gt;</code> — блок со ссылками для навигации.</li>
+                    <li><code>&lt;main&gt;</code> — основное, уникальное содержимое страницы.</li>
+                    <li><code>&lt;section&gt;</code> — тематический раздел документа.</li>
+                    <li><code>&lt;article&gt;</code> — независимый, завершенный фрагмент (статья, пост).</li>
+                    <li><code>&lt;footer&gt;</code> — подвал (копирайты, контакты).</li>
+                </ul>
+            </div>
+
+            <div id="p5" class="page">
+                <h1>2.2 Текстовая семантика и форматирование</h1>
+                <p>Правильная разметка текста критически важна для SEO (поисковой оптимизации).</p>
+                
+                <h3>Заголовки (H1 - H6)</h3>
+                <p>Заголовки строят иерархию документа. Тег <code>&lt;h1&gt;</code> является самым главным и должен встречаться на странице только <strong>один раз</strong>.</p>
+
+                <div class="theory-block">
+                    <strong>Логические выделения:</strong><br>
+                    - <code>&lt;strong&gt;</code>: Важная информация (жирный шрифт).<br>
+                    - <code>&lt;em&gt;</code>: Акцент (курсив).<br>
+                    - <code>&lt;blockquote&gt;</code>: Цитата из внешнего источника.
+                </div>
+            </div>
+
+            <div id="p6" class="page">
+                <h1>2.3 Работа с медиа-контентом</h1>
+                <p>Мультимедиа делает веб-страницы интерактивными и привлекательными. HTML5 предоставляет мощные инструменты для вставки графики и видео без сторонних плагинов.</p>
+                
+                <h3>Изображения (&lt;img&gt;)</h3>
+                <p>Для вставки картинок используется тег <code>&lt;img&gt;</code>. Обязательно указывайте атрибут <code>alt</code> для доступности.</p>
+                <pre>&lt;img src="image.jpg" alt="Описание изображения" width="500"&gt;</pre>
+
+                <h3>Видео и Аудио</h3>
+                <p>Теги <code>&lt;video&gt;</code> и <code>&lt;audio&gt;</code> позволяют встраивать плееры напрямую.</p>
+                <div class="theory-block">
+                    <strong>Популярные форматы:</strong><br>
+                    - Изображения: <b>WebP, PNG, JPG, SVG</b>.<br>
+                    - Видео: <b>MP4, WebM</b>.
+                </div>
+            </div>
+
+            <div id="p7" class="page">
+                <h1>3.1 Табличные модели</h1>
+                <p>Таблицы используются для структурирования данных. В HTML за это отвечает контейнер <code>&lt;table&gt;</code>.</p>
+                
+                <h3>Основные теги таблицы:</h3>
+                <ul>
+                    <li><code>&lt;tr&gt;</code> — строка таблицы (table row).</li>
+                    <li><code>&lt;th&gt;</code> — заголовок столбца (table header).</li>
+                    <li><code>&lt;td&gt;</code> — ячейка данных (table data).</li>
+                </ul>
+
+                <pre>
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Имя&lt;/th&gt;
+    &lt;th&gt;Баллы&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Алексей&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+            </div>
+
+            <div id="p8" class="page">
+                <h1>3.2 Формы и интерактив</h1>
+                <p>Формы — это способ взаимодействия пользователя с сервером (регистрация, поиск, отправка данных).</p>
+                
+                <h3>Элементы формы:</h3>
+                <ul>
+                    <li><code>&lt;input&gt;</code> — универсальное поле ввода (text, password, email).</li>
+                    <li><code>&lt;textarea&gt;</code> — многострочное поле для текста.</li>
+                    <li><code>&lt;button&gt;</code> — кнопка отправки.</li>
+                </ul>
+
+                <div class="theory-block">
+                    <strong>Атрибут type:</strong> определяет поведение поля (например, <code>type="checkbox"</code> для галочек или <code>type="radio"</code> для выбора одного варианта).
+                </div>
+            </div>
+
+            <div id="p9" class="page">
+                <h1>4.1 Основы CSS и Box Model</h1>
+                <p>CSS (Cascading Style Sheets) управляет визуальным представлением.</p>
+                
+                <h3>Блочная модель (Box Model)</h3>
+                <p>В CSS каждый элемент рассматривается как прямоугольный контейнер.</p>
+                
+                <div class="theory-block" style="background: #fff;">
+                    1. <strong>Content:</strong> Содержимое.<br>
+                    2. <strong>Padding:</strong> Внутренние отступы.<br>
+                    3. <strong>Border:</strong> Рамка.<br>
+                    4. <strong>Margin:</strong> Внешние отступы.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function loadPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            btn.classList.add('active');
+            
+            document.querySelector('main').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
